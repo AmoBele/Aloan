@@ -5,13 +5,21 @@ Handles sending all emails using Flask-Mail + Gmail SMTP
 
 import os
 from datetime import datetime, timedelta
-from flask import render_template
+from flask import render_template, current_app
 from flask_mail import Message
+import random
+import threading
 
+def send_async_email(app, msg):
+    with app.app_context():
+        try:
+            from app import mail
+            mail.send(msg)
+        except Exception as e:
+            print(f"[EMAIL ERROR] {e}")
 
 def generate_loan_id():
     """Generate a unique loan ID like ALN-2026-0001"""
-    import random
     year = datetime.now().year
     number = random.randint(1000, 9999)
     return f"ALN-{year}-{number}"
@@ -32,6 +40,7 @@ def send_application_received(mail, student_data):
     }
     """
     loan_id = student_data.get('loan_id') or generate_loan_id()
+    app = current_app._get_current_object()
 
     # ── Email to student ──────────────────────────────
     student_html = render_template(
@@ -48,7 +57,7 @@ def send_application_received(mail, student_data):
         recipients=[student_data['email']],
         html=student_html
     )
-    mail.send(student_msg)
+    threading.Thread(target=send_async_email, args=(app, student_msg)).start()
 
     # ── Admin notification ────────────────────────────
     admin_email = os.environ.get('ADMIN_EMAIL', 'dionamu22@gmail.com')
@@ -78,7 +87,7 @@ def send_application_received(mail, student_data):
         <p>Use your Loan ID to track the status of your application anytime through the <a href="http://localhost:8000/track-loan.html">Track Loan</a> page on the Aloan website.</p>
         """
     )
-    mail.send(admin_msg)
+    threading.Thread(target=send_async_email, args=(app, admin_msg)).start()
 
     return loan_id
 
@@ -113,7 +122,8 @@ def send_loan_approved(mail, student_data):
         recipients=[student_data['email']],
         html=student_html
     )
-    mail.send(msg)
+    app = current_app._get_current_object()
+    threading.Thread(target=send_async_email, args=(app, msg)).start()
 
 
 def send_loan_rejected(mail, student_data):
@@ -139,7 +149,8 @@ def send_loan_rejected(mail, student_data):
         recipients=[student_data['email']],
         html=student_html
     )
-    mail.send(msg)
+    app = current_app._get_current_object()
+    threading.Thread(target=send_async_email, args=(app, msg)).start()
 
 
 def send_payment_reminder(mail, student_data):
@@ -176,7 +187,8 @@ def send_payment_reminder(mail, student_data):
         </div>
         """
     )
-    mail.send(msg)
+    app = current_app._get_current_object()
+    threading.Thread(target=send_async_email, args=(app, msg)).start()
 
 def send_payment_received(mail, student_data):
     """Send a payment receipt and thank you to the student."""
@@ -211,4 +223,5 @@ def send_payment_received(mail, student_data):
         </div>
         """
     )
-    mail.send(msg)
+    app = current_app._get_current_object()
+    threading.Thread(target=send_async_email, args=(app, msg)).start()
