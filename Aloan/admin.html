@@ -1250,7 +1250,7 @@
         async function fetchLoansFromBackend() {
             try {
                 // Add cache: 'no-store' to prevent browser caching of the API response
-                const response = await fetch('http://localhost:5000/api/loans/all', { cache: 'no-store' });
+                const response = await fetch('https://aloan-jm0f.onrender.com/api/loans/all', { cache: 'no-store' });
                 const result = await response.json();
                 if (result.success && result.loans) {
                     let data = getData() || seedData;
@@ -1278,7 +1278,7 @@
 
         async function fetchPaymentsFromBackend() {
             try {
-                const response = await fetch('http://localhost:5000/api/loans/payments', { cache: 'no-store' });
+                const response = await fetch('https://aloan-jm0f.onrender.com/api/loans/payments', { cache: 'no-store' });
                 const result = await response.json();
                 if (result.success && result.payments) {
                     let data = getData() || seedData;
@@ -1441,7 +1441,7 @@
             
             // 1. Send Email Notification via Flask Backend
             try {
-                const res = await fetch('http://localhost:5000/api/loans/apply', {
+                const res = await fetch('https://aloan-jm0f.onrender.com/api/loans/apply', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1664,7 +1664,7 @@
 
             // Notify backend (if running)
             try {
-                const response = await fetch('http://localhost:5000/api/loans/apply', {
+                const response = await fetch('https://aloan-jm0f.onrender.com/api/loans/apply', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1894,7 +1894,7 @@
                         amount: app.amount
                     };
                     
-                    const response = await fetch('http://localhost:5000/api/loans/' + endpoint, {
+                    const response = await fetch('https://aloan-jm0f.onrender.com/api/loans/' + endpoint, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
@@ -2078,7 +2078,7 @@
             };
 
             try {
-                const response = await fetch('http://localhost:5000/api/loans/payments', {
+                const response = await fetch('https://aloan-jm0f.onrender.com/api/loans/payments', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(paymentPayload)

@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             try {
                 // Send to backend API
-                const response = await fetch('http://localhost:5000/api/loans/apply', {
+                const response = await fetch('https://aloan-jm0f.onrender.com/api/loans/apply', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
