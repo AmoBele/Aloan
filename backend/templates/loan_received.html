@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aloan - Application Received</title>
+</head>
+<body style="margin:0;padding:0;background:#f0f2f8;font-family:'Segoe UI',Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f2f8;padding:40px 0;">
+  <tr>
+    <td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+
+        <!-- HEADER -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#1e2a78 0%,#2d3da8 100%);padding:36px 40px;text-align:center;">
+            <h1 style="margin:0;color:#ffffff;font-size:32px;font-weight:800;letter-spacing:-0.5px;">ALOAN</h1>
+            <p style="margin:4px 0 0;color:#00c5d4;font-size:13px;text-transform:uppercase;letter-spacing:2px;">Student Financial Services</p>
+          </td>
+        </tr>
+
+        <!-- STATUS BANNER -->
+        <tr>
+          <td style="background:#00c5d4;padding:16px 40px;text-align:center;">
+            <p style="margin:0;color:#ffffff;font-size:15px;font-weight:700;">
+              &#x2714; Loan Application Received
+            </p>
+          </td>
+        </tr>
+
+        <!-- BODY -->
+        <tr>
+          <td style="padding:40px;">
+            <p style="margin:0 0 16px;font-size:16px;color:#1e293b;">Dear <strong>{{ student_name }}</strong>,</p>
+            <p style="margin:0 0 24px;font-size:14px;color:#64748b;line-height:1.7;">
+              Thank you for applying with <strong>Aloan Student Financial Services</strong>. 
+              We have successfully received your loan application and it is now under review.
+            </p>
+
+            <!-- LOAN ID CARD -->
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f2f8;border-radius:12px;margin-bottom:24px;">
+              <tr>
+                <td style="padding:28px;text-align:center;">
+                  <p style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#64748b;font-weight:700;">Your Loan ID</p>
+                  <p style="margin:0;font-size:32px;font-weight:900;color:#1e2a78;letter-spacing:2px;">{{ loan_id }}</p>
+                  <p style="margin:8px 0 0;font-size:12px;color:#64748b;">Please keep this safe — you will need it to track your application.</p>
+                </td>
+              </tr>
+            </table>
+
+            <!-- DETAILS TABLE -->
+            <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:28px;">
+              <tr style="background:#f8fafc;">
+                <td style="padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#64748b;border-bottom:1px solid #e2e8f0;">Application Details</td>
+              </tr>
+              <tr>
+                <td style="padding:14px 16px;border-bottom:1px solid #f1f5f9;">
+                  <table width="100%"><tr>
+                    <td style="font-size:13px;color:#64748b;width:50%;">Student Name</td>
+                    <td style="font-size:13px;font-weight:700;color:#1e293b;text-align:right;">{{ student_name }}</td>
+                  </tr></table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:14px 16px;border-bottom:1px solid #f1f5f9;">
+                  <table width="100%"><tr>
+                    <td style="font-size:13px;color:#64748b;width:50%;">Student Number</td>
+                    <td style="font-size:13px;font-weight:700;color:#1e293b;text-align:right;">{{ student_number }}</td>
+                  </tr></table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:14px 16px;border-bottom:1px solid #f1f5f9;">
+                  <table width="100%"><tr>
+                    <td style="font-size:13px;color:#64748b;width:50%;">Loan Type</td>
+                    <td style="font-size:13px;font-weight:700;color:#1e293b;text-align:right;">{{ loan_type }}</td>
+                  </tr></table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:14px 16px;border-bottom:1px solid #f1f5f9;">
+                  <table width="100%"><tr>
+                    <td style="font-size:13px;color:#64748b;width:50%;">Amount Requested</td>
+                    <td style="font-size:13px;font-weight:900;color:#1e2a78;text-align:right;font-size:16px;">R {{ amount }}</td>
+                  </tr></table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:14px 16px;">
+                  <table width="100%"><tr>
+                    <td style="font-size:13px;color:#64748b;width:50%;">Status</td>
+                    <td style="text-align:right;">
+                      <span style="background:#fef3c7;color:#b45309;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;">Pending Review</span>
+                    </td>
+                  </tr></table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- NEXT STEPS -->
+            <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#1e293b;">What happens next?</p>
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="padding:8px 0;vertical-align:top;width:28px;">
+                  <span style="display:inline-block;width:22px;height:22px;background:#1e2a78;border-radius:50%;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:22px;">1</span>
+                </td>
+                <td style="padding:8px 0 8px 10px;font-size:13px;color:#64748b;line-height:1.6;">Our team will review your application and uploaded documents within <strong>24 hours</strong>.</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;vertical-align:top;width:28px;">
+                  <span style="display:inline-block;width:22px;height:22px;background:#1e2a78;border-radius:50%;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:22px;">2</span>
+                </td>
+                <td style="padding:8px 0 8px 10px;font-size:13px;color:#64748b;line-height:1.6;">You will receive an email notification once your application is <strong>approved or rejected</strong>.</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;vertical-align:top;width:28px;">
+                  <span style="display:inline-block;width:22px;height:22px;background:#1e2a78;border-radius:50%;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:22px;">3</span>
+                </td>
+                <td style="padding:8px 0 8px 10px;font-size:13px;color:#64748b;line-height:1.6;">Once approved, funds will be transferred to your <strong>registered bank account</strong> within 24 hours.</td>
+              </tr>
+            </table>
+
+            <p style="margin:28px 0 0;font-size:14px;color:#64748b;line-height:1.7;">
+              If you have any questions, please contact us at 
+              <a href="mailto:support@aloan.co.za" style="color:#1e2a78;font-weight:600;">support@aloan.co.za</a> 
+              or call <strong>079 088 6339</strong>.
+            </p>
+            <p style="margin:20px 0 0;font-size:14px;color:#1e293b;">
+              Kind regards,<br>
+              <strong>Aloan Student Financial Services</strong>
+            </p>
+          </td>
+        </tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="background:#0f172a;padding:24px 40px;text-align:center;">
+            <p style="margin:0 0 6px;color:#94a3b8;font-size:12px;">www.aloan.co.za &nbsp;|&nbsp; support@aloan.co.za &nbsp;|&nbsp; 079 088 6339 / 081 708 4221</p>
+            <p style="margin:0;color:#475569;font-size:11px;">This email was sent because you submitted a loan application with Aloan. Please do not reply to this email.</p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

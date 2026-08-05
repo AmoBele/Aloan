@@ -1,0 +1,173 @@
+/* Multi-Step Form CSS */
+.multistep-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.step-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.step-indicator::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #eee;
+    z-index: 1;
+}
+
+.step-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eee;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s;
+}
+
+.step-dot.active {
+    background: var(--easilon-base, #00CDE5);
+    color: #fff;
+}
+
+.step-dot.completed {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.form-step {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.easilon-btn.btn-prev {
+    background: #f1f1f1;
+    color: #333;
+}
+.easilon-btn.btn-prev:hover {
+    background: #ddd;
+    color: #000;
+}
+
+.drag-drop-zone {
+    border: 2px dashed #00CDE5;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #f9f9f9;
+    transition: all 0.3s;
+}
+.drag-drop-zone:hover {
+    background: #f0fbFC;
+}
+
+.drag-drop-zone p {
+    margin-bottom: 0;
+    color: #666;
+}
+
+.gps-btn {
+    background: #2B2B5E;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.gps-btn:hover {
+    background: #1a1a3a;
+}
+
+/* Fix slider */
+input[type=range] {
+    width: 100%;
+    margin: 15px 0;
+}
+.range-value {
+    font-weight: bold;
+    color: #00CDE5;
+    font-size: 1.2rem;
+}
+
+
+/* Make inputs visible with borders */
+.apply-loan__form input[type=text],
+.apply-loan__form input[type=email],
+.apply-loan__form input[type=password],
+.apply-loan__form input[type=tel],
+.apply-loan__form input[type=number],
+.apply-loan__form input[type=date],
+.apply-loan__form textarea {
+    border: 1px solid #999 !important;
+    border-radius: 4px;
+}
+.apply-loan__form input[type=text]:focus,
+.apply-loan__form input[type=email]:focus,
+.apply-loan__form input[type=password]:focus,
+.apply-loan__form input[type=tel]:focus,
+.apply-loan__form input[type=number]:focus,
+.apply-loan__form input[type=date]:focus,
+.apply-loan__form textarea:focus {
+    border-color: var(--easilon-base, #00CDE5) !important;
+}
+
+/* Also ensure select dropdowns look like inputs with borders */
+.apply-loan__form .bootstrap-select > .dropdown-toggle {
+    border: 1px solid #999 !important;
+    border-radius: 4px !important;
+}
+
+
+/* Fix dropdown arrow */
+.apply-loan__form .bootstrap-select > .dropdown-toggle::before {
+    content: "▼" !important;
+    font-family: inherit !important;
+    font-size: 12px;
+    font-weight: 400;
+    color: #666;
+}
+
+
+/* Fix breadcrumb separator */
+.page-header__breadcrumb > li + li::before {
+    content: "/" !important;
+    font-family: inherit !important;
+    font-size: 14px;
+    font-weight: 700;
+}
