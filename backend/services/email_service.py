@@ -9,14 +9,29 @@ from flask import render_template, current_app
 from flask_mail import Message
 import random
 import threading
+import json
+import urllib.request
+
+WEBHOOK_URL = os.environ.get("EMAIL_WEBHOOK_URL", "")
 
 def send_async_email(app, msg):
-    with app.app_context():
-        try:
-            from app import mail
-            mail.send(msg)
-        except Exception as e:
-            print(f"[EMAIL ERROR] {e}")
+    try:
+        # Extract data from the Flask-Mail Message object
+        payload = {
+            "to": msg.recipients[0],
+            "subject": msg.subject,
+            "html": msg.html
+        }
+        req = urllib.request.Request(
+            WEBHOOK_URL, 
+            data=json.dumps(payload).encode('utf-8'), 
+            headers={'Content-Type': 'application/json'}
+        )
+        with urllib.request.urlopen(req) as response:
+            result = response.read().decode('utf-8')
+            print(f"[EMAIL SUCCESS] {result}")
+    except Exception as e:
+        print(f"[EMAIL ERROR] {e}")
 
 def generate_loan_id():
     """Generate a unique loan ID like ALN-2026-0001"""
