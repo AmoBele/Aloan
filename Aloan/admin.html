@@ -497,6 +497,79 @@
             font-weight: 500;
         }
 
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .stats-grid, .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 10px;
+            }
+            .sidebar-header {
+                padding: 10px;
+                flex-direction: row;
+                width: 100%;
+                justify-content: space-between;
+                border-bottom: none;
+            }
+            .sidebar-header img {
+                max-width: 100px;
+                margin: 0;
+            }
+            .admin-profile-sm {
+                margin: 0;
+                text-align: right;
+            }
+            .nav-menu {
+                display: flex;
+                flex-direction: row;
+                width: 100%;
+                overflow-x: auto;
+                padding: 0;
+            }
+            .nav-item {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+            .main-content {
+                overflow: visible;
+            }
+            .content-area {
+                padding: 15px;
+            }
+            .topbar {
+                padding: 10px 15px;
+                height: auto;
+                min-height: 60px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .page-title {
+                margin: 5px 0;
+            }
+            .topbar-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
     </style>
 
     <script>
@@ -1265,7 +1338,11 @@
                         amount: parseFloat(loan.amount) || 0,
                         date: loan.created_at ? loan.created_at.split('T')[0] : new Date().toISOString().split('T')[0],
                         status: loan.status || 'Pending',
-                        due_date: loan.due_date || null
+                        due_date: loan.due_date || null,
+                        doc_id: loan.doc_id,
+                        doc_student_card: loan.doc_student_card,
+                        doc_reg: loan.doc_reg,
+                        doc_bank: loan.doc_bank
                     }));
                     saveData(data);
                     return true;

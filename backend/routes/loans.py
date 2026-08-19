@@ -65,8 +65,8 @@ def apply_loan():
                     with open(filepath, "wb") as f:
                         f.write(file_data)
                     
-                    # Replace base64 string with the local server URL
-                    data[doc_key] = f"http://localhost:5000/uploads/{filename}"
+                    # Replace base64 string with the dynamic server URL
+                    data[doc_key] = f"{request.host_url}uploads/{filename}"
                 except Exception as e:
                     print(f"[ERROR] processing file {doc_key}: {e}")
                     data[doc_key] = "" # fallback if save fails
