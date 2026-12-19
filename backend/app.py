@@ -19,6 +19,7 @@ from flask import Flask, jsonify
 from flask_mail import Mail
 from flask_cors import CORS
 from config import Config
+from services.auth_service import require_admin
 
 # ── Create app ─────────────────────────────────────────────
 app = Flask(__name__, template_folder='templates')
@@ -55,8 +56,9 @@ def health():
         }
     })
 
-# ── Serve Uploads ──────────────────────────────────────────
+# ── Serve Uploads (Admin only) ─────────────────────────────
 @app.route('/uploads/<path:filename>')
+@require_admin
 def serve_uploads(filename):
     from flask import send_from_directory
     upload_folder = os.path.join(os.path.dirname(__file__), 'uploads')
@@ -70,4 +72,4 @@ if __name__ == '__main__':
     print('  Running on: http://localhost:5000')
     print('  Test email: http://localhost:5000/api/loans/test-email')
     print('='*55 + '\n')
-    app.run(debug=True, port=5000)
+    app.run(debug=app.config.get('DEBUG', False), port=int(os.environ.get('PORT', 5000)))

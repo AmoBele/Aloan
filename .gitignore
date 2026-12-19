@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+firebase_credentials.json
+*firebase*credentials*.json
+*serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+aloan-db-*.json
+*.pem
+*.key
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Local runtime & uploaded documents
+backend/instance/
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / Vite build
+node_modules/
+Aloan/dist/
+.vite/

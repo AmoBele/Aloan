@@ -3,9 +3,16 @@ Aloan - Loan Application Routes
 Handles form submission from the frontend and triggers email sending
 """
 
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, current_app, request, jsonify
 from flask_mail import Mail
 from datetime import datetime
+from services.auth_service import (
+    create_admin_token,
+    extract_request_token,
+    require_admin,
+    verify_admin_credentials,
+    verify_admin_token,
+)
 from services.db_service import db
 
 loans_bp = Blueprint('loans', __name__)
@@ -15,6 +22,39 @@ mail_instance = None  # Will be set in app.py
 def init_mail(mail):
     global mail_instance
     mail_instance = mail
+
+
+@loans_bp.route('/admin/login', methods=['POST'])
+def admin_login():
+    """Authenticate admin credentials against server environment configuration."""
+    if not current_app.config.get('ADMIN_USERNAME') or not current_app.config.get('ADMIN_PASSWORD'):
+        return jsonify({
+            'success': False,
+            'error': 'Admin authentication is not configured on the server (set ADMIN_USERNAME and ADMIN_PASSWORD).'
+        }), 503
+
+    data = request.get_json(silent=True) or {}
+    username = str(data.get('username', '')).strip()
+    password = str(data.get('password', '')).strip()
+
+    if not verify_admin_credentials(username, password):
+        return jsonify({'success': False, 'error': 'Invalid username or password.'}), 401
+
+    token = create_admin_token(username)
+    return jsonify({
+        'success': True,
+        'token': token,
+        'username': username,
+        'expires_in': current_app.config.get('ADMIN_TOKEN_TTL_SECONDS', 43200)
+    }), 200
+
+
+@loans_bp.route('/admin/verify', methods=['GET'])
+@require_admin
+def admin_verify():
+    """Verify whether the current admin token is still valid."""
+    payload = verify_admin_token(extract_request_token())
+    return jsonify({'success': True, 'username': payload.get('sub', '')}), 200
 
 
 @loans_bp.route('/apply', methods=['POST'])
@@ -94,6 +134,7 @@ def apply_loan():
         }), 500
 
 @loans_bp.route('/all', methods=['GET'])
+@require_admin
 def get_all_loans():
     """Admin calls this to fetch all loan applications from Firebase."""
     if not db:
@@ -114,6 +155,7 @@ def get_all_loans():
 
 
 @loans_bp.route('/notify/approved', methods=['POST'])
+@require_admin
 def notify_approved():
     """Admin calls this to send approval email to student."""
     from services.email_service import send_loan_approved
@@ -133,6 +175,7 @@ def notify_approved():
 
 
 @loans_bp.route('/notify/rejected', methods=['POST'])
+@require_admin
 def notify_rejected():
     """Admin calls this to send rejection email to student."""
     from services.email_service import send_loan_rejected
@@ -152,6 +195,7 @@ def notify_rejected():
 
 
 @loans_bp.route('/notify/reminder', methods=['POST'])
+@require_admin
 def notify_reminder():
     """Admin calls this to send payment reminder email."""
     from services.email_service import send_payment_reminder
@@ -165,13 +209,22 @@ def notify_reminder():
 
 
 @loans_bp.route('/test-email', methods=['GET'])
+@require_admin
 def test_email():
     """Quick test route to verify email config is working."""
+    import os
+    from flask import current_app
     from services.email_service import send_application_received
+    recipient = request.args.get('email') or current_app.config.get('ADMIN_EMAIL') or os.environ.get('TEST_EMAIL')
+    if not recipient:
+        return jsonify({
+            'success': False,
+            'error': 'Provide ?email=... or set ADMIN_EMAIL / TEST_EMAIL in environment.'
+        }), 400
     try:
         test_data = {
             'name': 'Test Student',
-            'email': 'dionamu22@gmail.com',
+            'email': recipient,
             'student_number': 'U22000001',
             'loan_type': 'Study Essentials',
             'amount': '1500.00',
@@ -183,6 +236,7 @@ def test_email():
         return jsonify({'success': False, 'error': str(e)}), 500
 
 @loans_bp.route('/payments', methods=['POST'])
+@require_admin
 def record_payment():
     """Admin calls this to record a new payment."""
     try:
@@ -227,6 +281,7 @@ def record_payment():
         return jsonify({'success': False, 'error': str(e)}), 500
 
 @loans_bp.route('/payments', methods=['GET'])
+@require_admin
 def get_all_payments():
     """Admin calls this to fetch all payments from Firebase."""
     if not db:
@@ -241,13 +296,22 @@ def get_all_payments():
 
 @loans_bp.route('/track/<loan_id>', methods=['GET'])
 def track_loan(loan_id):
-    """Fetches a specific loan's status by its ID."""
+    """Fetches a specific loan's public status summary by its ID without exposing PII."""
     if not db:
         return jsonify({'success': False, 'error': 'Firebase not connected'}), 500
     try:
         doc = db.collection('loans').document(loan_id).get()
         if doc.exists:
-            return jsonify({'success': True, 'loan': doc.to_dict()}), 200
+            raw = doc.to_dict() or {}
+            return jsonify({
+                'success': True,
+                'loan': {
+                    'loan_id': raw.get('loan_id', loan_id),
+                    'status': raw.get('status', 'Pending'),
+                    'loan_type': raw.get('loan_type', ''),
+                    'created_at': raw.get('created_at', ''),
+                }
+            }), 200
         else:
             return jsonify({'success': False, 'error': 'Application not found'}), 404
     except Exception as e:
